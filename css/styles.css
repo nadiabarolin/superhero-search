@@ -1,0 +1,180 @@
+*{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+:root {
+   /* ==== Fonts ====*/
+    --font-title: "Bungee", cursive;
+    --font-body: "Poppins", sans-serif;
+    /* ==== Colors ==== */
+    /* Header */
+    --primary-color: #0F172A;
+    --secondary-color: #1E3A8A;
+    /* Background */
+    --background-color:#F8F9FA;
+    --card-color: #FFFFFF;
+     /* Text */
+    --text-color: #1F2937;
+    --text-secondary: #6B7280;
+    --text-light: #FFFFFF;
+    /* Accent */
+    --accent-color: #FACC15;
+    --focus-color: #2563EB;
+    /* Border & Shadow */
+    --border-color: #D1D5DB;
+    --radius: 10px;
+    --shadow-color: rgba(0, 0, 0, 0.12);
+    --box-shadow: 0 4px 12px var(--shadow-color);
+    --transition: all 0.3s ease;
+   
+}
+body{
+   font-family: var(--font-body);
+   color:var(--text-color);
+   background-image: url("../assets/img/azul-comic.jpg");
+   background-size:cover;
+   background-repeat: no-repeat;
+   background-position: center;
+   background-attachment: fixed;
+   
+}
+.header h1{
+   font-family: var(--font-title);
+   color:var(--text-light);
+   font-size: 1.8rem;
+   letter-spacing: 2px;
+}
+.header p{
+   font-family: var(--font-body)
+}
+.header {
+    background: linear-gradient(
+        90deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+   color: var(--text-light);
+   padding: 2rem;
+   position: sticky;
+   top:0;
+   z-index: 100;
+   box-shadow: var(--box-shadow);
+}
+
+/*
+.header p{
+   color:var(--text-light);
+   font-size: 0.85rem;
+   font-weight: 300;
+   border-left: 1px solid var(--border-color);
+   padding-left: 1.5rem;
+   letter-spacing: 0.5px;
+} */
+
+.app-container{
+   
+   display: flex;
+   flex-direction: column;
+   background: rgba(248,249,250,0.95);
+   border: 1px solid var(--border-color);
+   border-radius: 14px;
+   padding: 0.72rem 1rem;
+
+}
+.controls{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 1rem;
+   padding: 1rem;
+}
+.search{
+   flex: 2;
+   min-width: 250px;
+}
+#search-input{
+   width: 100%;
+   padding:0.75rem 1rem; 
+   background-color:var(--background-color);
+   border-radius: var(--radius);
+   border: 1px solid var(--border-color);
+   font-size: 0.95rem;
+   transition: var(--transition);
+}
+#search-input:focus{
+   border-color:var(--focus-color);
+   box-shadow: 0 0 0 3px rgba(37,99,235,.20);
+}
+.filters{
+   flex:1;
+   display: flex;
+   gap:1rem;
+   min-width: 250px;
+}
+.filters select{
+   padding: 0.75rem;
+   border-radius: var(--radius);
+   border:1px solid var(--border-color);
+   background-color: var(--background-color);
+   cursor: pointer;
+}
+.filters select:focus{
+   border-color:var(--focus-color);
+   box-shadow: 0 0 0 3px rgba(37,99,235,.20);
+
+}
+#hero-section{
+   display:flex;
+   flex-direction: column;
+   gap:2rem;
+}
+
+#hero-list{
+   display:grid;
+   grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+   gap:1.5rem;
+   
+}
+
+.pagination{
+   display: flex;
+   justify-content: center;
+   gap:1rem;
+}
+.hero-card{
+   background-color: var(--card-color);
+   border-radius: var(--radius);
+   box-shadow: var(--box-shadow);
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
+   
+}
+.hero-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.hero-card img{
+   width: 100%;
+   height: 250px;
+   object-fit: cover;
+   display:block;
+}
+.hero-info{
+   padding: 1rem;
+}
+.hero-info h3{
+   font-size: 1.2rem;
+   margin-bottom: .5rem;
+}
+.hero-info p{
+   color:var(--text-secondary);
+   margin-bottom: .8rem;
+}
+.container-footer{
+  margin-top: 3rem;
+  padding: 1.5rem;
+  text-align: center;
+  color:var(--text-light);
+}

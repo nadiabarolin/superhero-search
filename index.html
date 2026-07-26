@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>SuperHero</title>
+</head>
+
+<body>
+ <!-- ================= HEADER ================= -->
+<header class="header">
+    <h1>Universo de Super Heroes</h1> 
+    
+</header>
+
+<!-- ================= CONTENIDO PRINCIPAL ================= -->
+<main class="container my-5 app-container">
+
+    <section class="controls mb-4">
+        <div class="search">
+            <input type="text" id="search-input" class="form-control" placeholder="Buscar héroe...">
+        </div>
+        
+<!-- ============ FILTRO ===========-->
+        <div class="filters">
+            <select id="publisher-filter" class="form-select">
+                <option value="">Editorial</option>
+            </select>
+
+            <select id="orden-select" class="form-select">
+             <option value="az">A - Z</option>
+             <option value="za">Z - A</option>
+            </select>
+    
+        </div>
+  </section>
+<!-- ============ PERSONAJES ===========-->
+    <section id="hero-section">
+        <div id="hero-list">
+            
+        <div class="pagination">
+            <button class="previous">Anterior</button>
+            <button class="next">Siguiente</button>
+        </div>
+    </section>
+
+    <div id="hero-modal" class="modal"></div>
+</main>
+
+        
+<footer class="container-footer">
+ <div class= "datos">
+    <p>Carrera: Front End ADA</p>
+    <p>Carrera: Modulo 3</p>
+    <p>Desarrollado por Nadia Barolin</p>
+ </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./js/main.js"></script>
+
+</body>
+</html>
