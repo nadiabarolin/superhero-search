@@ -6,6 +6,9 @@ const heroList = document.getElementById("hero-list");
 const previousButton = document.querySelector(".previous");
 const nextButton = document.querySelector(".next");
 const pageNumber = document.querySelector(".page-number");
+const heroModal = document.getElementById("hero-modal");
+const closeButton = document.querySelector(".close-modal");
+
 
 //  ==== VARIABLES ==== //
 
@@ -15,7 +18,7 @@ let currentPage = 1;
 const heroesPerPage = 15; 
 
 // ==== TRAE API ==== //
-async function loadHeros() {
+async function loadHeroes() {
     heroList.innerHTML = `
     <div class="loader">
         <p>Cargando héroes...</p>
@@ -49,6 +52,7 @@ function renderHeroes(){
     heroesPage.forEach((hero)=>{
         const card = document.createElement("div");
         card.classList.add("hero-card");
+        card.dataset.id = hero.id;
 
         const image = document.createElement("img");
         image.src = hero.images.md;
@@ -143,8 +147,6 @@ function sorHeros(){
     renderHeroes();
 }
 
-
-
 // ==== EVENTOS ==== //
 searchInput.addEventListener("input",filterHeroes);
 publisherFilter.addEventListener("change",filterHeroes);
@@ -183,9 +185,45 @@ previousButton.addEventListener("click", ()=>{
 });
 
 // ==== DETALLES HÉROES ==== //
-//openModal()
+heroList.addEventListener("click", (event)=>{
 
+    const card = event.target.closest(".hero-card");
 
+    if(!card) return;
+
+    const id = card.dataset.id;
+    const hero = heroes.find((hero)=>hero.id == id);
+
+    openModal(hero);
+
+});
+
+// ==== MODAL ABRIR ==== //
+function openModal(hero){
+    heroModal.innerHTML = `
+    <div class = "modal-contenet">
+
+       <button class="close-modal">X</button>
+       <img src="${hero.images.md}" alt="${hero.name}">
+       <h2>${hero.name}</h2>
+       <p>Editorial:${hero.biography.publisher}</p>
+       <p>Nombre real:${hero.biography["full-name"]}</p>
+    
+    </div>
+    `;
+
+    heroModal.classList.add("active");
+
+    const closeButton = document.querySelector(".close-modal");
+    closeButton.addEventListener("click",closeModal);
+}
+
+// ==== MODAL CERRAR ==== //
+
+function closeModal(){
+     console.log("cerrando modal");
+    heroModal.classList.remove("active");
+}
 
 // ==== INICIAL APP ==== //
-loadHeros();
+loadHeroes();
