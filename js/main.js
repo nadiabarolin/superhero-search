@@ -1,0 +1,191 @@
+// ==== ELEMENTOS DEL DOM ==== //
+const searchInput = document.getElementById("search-input");
+const publisherFilter = document.getElementById("publisher-filter");
+const ordenSelect = document.getElementById("orden-select");
+const heroList = document.getElementById("hero-list");
+const previousButton = document.querySelector(".previous");
+const nextButton = document.querySelector(".next");
+const pageNumber = document.querySelector(".page-number");
+
+//  ==== VARIABLES ==== //
+
+let heroes = [];
+let heroesFiltered = [];
+let currentPage = 1;
+const heroesPerPage = 15; 
+
+// ==== TRAE API ==== //
+async function loadHeros() {
+    heroList.innerHTML = `
+    <div class="loader">
+        <p>Cargando héroes...</p>
+    </div>
+    `;
+
+ const answer = await fetch(
+    "https://akabab.github.io/superhero-api/api/all.json" );
+ 
+    heroes = await answer.json();
+    heroesFiltered = [...heroes];
+
+    populatePublisher();
+    renderHeroes();
+}
+
+// ==== CREA TARJETAS + PAGINACIÓN ==== //
+function renderHeroes(){
+    
+    const start = (currentPage - 1) * heroesPerPage;
+    const end = start + heroesPerPage;
+    const heroesPage = heroesFiltered.slice(start,end);
+    const totalPages = Math.ceil(heroesFiltered.length / heroesPerPage);
+    pageNumber.textContent = `${currentPage} / ${totalPages}`;
+
+    previousButton.disabled = currentPage === 1;
+    nextButton.disabled = currentPage === totalPages;
+
+    heroList.innerHTML = "";
+
+    heroesPage.forEach((hero)=>{
+        const card = document.createElement("div");
+        card.classList.add("hero-card");
+
+        const image = document.createElement("img");
+        image.src = hero.images.md;
+        image.alt = hero.name;
+
+        const info = document.createElement("div");
+        info.classList.add("hero-info");
+
+        const name = document.createElement("h3");
+        name.textContent = hero.name;
+
+        const publisher = document.createElement("p");
+        publisher.textContent = hero.biography.publisher;
+
+        info.appendChild(name);
+        info.appendChild(publisher);
+
+        card.appendChild(image);
+        card.appendChild(info);
+
+        heroList.appendChild(card);
+
+    });
+ 
+}
+
+// ==== BÚSQUEDA ==== //
+function filterHeroes(){
+    const text = searchInput.value.toLowerCase().trim();
+    const publisher = publisherFilter.value;
+
+    heroesFiltered = heroes.filter((hero)=>{
+
+        const matchName = hero.name
+        .toLowerCase()
+        .includes(text);
+
+        const matchEditorial= 
+        publisher === "" || hero.biography.publisher === publisher;
+
+    
+        return matchName && matchEditorial;
+    });
+    currentPage = 1;
+    renderHeroes();
+}
+
+// ==== EDITORIAL ==== //
+function populatePublisher(){
+    const publishers = [
+        ...new Set(
+            heroes
+            .map((hero) => hero.biography.publisher)
+            .filter((publisher)=> 
+                publisher && publisher !== "-")
+        )
+    ];
+
+    publishers.sort();
+
+    publishers.forEach((publisher)=>{
+        const option = document.createElement("option");
+        
+        option.value = publisher;
+        option.textContent = publisher;
+
+        publisherFilter.appendChild(option);
+    });
+    
+    
+}
+
+// ==== ORDEN AZ/ZA ====
+function sorHeros(){
+    const order = ordenSelect.value;
+
+    heroesFiltered.sort((a,b)=>{
+        
+        const nameA = a.name.toLowerCase();
+        const nameB = b.name.toLowerCase();
+
+        if(order === "az"){
+
+            return nameA.localeCompare(nameB);
+
+        } else{
+
+            return nameB.localeCompare(nameA);
+        }
+    });
+
+    renderHeroes();
+}
+
+
+
+// ==== EVENTOS ==== //
+searchInput.addEventListener("input",filterHeroes);
+publisherFilter.addEventListener("change",filterHeroes);
+ordenSelect.addEventListener("change",sorHeros);
+
+// ==== BOTON ANTERIOR ==== //
+nextButton.addEventListener("click",()=>{
+    const totalPages = Math.ceil(
+        heroesFiltered.length / heroesPerPage
+    );
+
+    if(currentPage < totalPages){
+        currentPage++;
+        renderHeroes();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+    
+});
+
+// ==== BOTON SIGUIENTE ==== //
+previousButton.addEventListener("click", ()=>{
+    if(currentPage > 1){
+        currentPage--;
+        
+        renderHeroes();
+
+        window.scrollTo({
+            top:0,
+            behavior: "smooth"
+        });
+    }
+});
+
+// ==== DETALLES HÉROES ==== //
+//openModal()
+
+
+
+// ==== INICIAL APP ==== //
+loadHeros();
