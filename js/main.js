@@ -8,6 +8,8 @@ const nextButton = document.querySelector(".next");
 const pageNumber = document.querySelector(".page-number");
 const heroModal = document.getElementById("hero-modal");
 const closeButton = document.querySelector(".close-modal");
+const themeButton = document.querySelector("#theme-button");
+
 
 
 //  ==== VARIABLES ==== //
@@ -201,14 +203,39 @@ heroList.addEventListener("click", (event)=>{
 // ==== MODAL ABRIR ==== //
 function openModal(hero){
     heroModal.innerHTML = `
-    <div class = "modal-contenet">
-
-       <button class="close-modal">X</button>
-       <img src="${hero.images.md}" alt="${hero.name}">
-       <h2>${hero.name}</h2>
-       <p>Editorial:${hero.biography.publisher}</p>
-       <p>Nombre real:${hero.biography["full-name"]}</p>
+    <div class = "modal-content">
     
+        <button class="close-modal">X</button>
+
+        <div class="modal-image">
+            <img src="${hero.images.md}" alt="${hero.name}">
+        </div>
+        
+     <div class = "modal-info">
+        
+        <h2>${hero.name}</h2>
+
+        <h3>📖 Información</h3>
+        <p><strong>Editorial:</strong> ${hero.biography.publisher}</p>
+        <p><strong>Nombre real:</strong> ${hero.biography.fullName}</p>
+        <p><strong>Primera aparición:</strong> ${hero.biography.firstAppearance}</p>
+      
+        <h3>👤 Apariencia</h3>
+        <p><strong>Género:</strong> ${hero.appearance.gender}</p>
+        <p><strong>Altura:</strong> ${hero.appearance.height[1]}</p>
+        <p><strong>Peso:</strong> ${hero.appearance.weight[1]}</p>
+       
+        <h3>💪 Poderes</h3>
+    
+            <p>🧠 Inteligencia: ${hero.powerstat}</p>
+            <p>💪 Fuerza: ${hero.powerstats.strength}</p>
+            <p>⚡ Velocidad: ${hero.powerstats.speed}</p>
+            <p>🛡️ Durabilidad: ${hero.powerstats.durability}</p>
+            <p>🔥 Poder: ${hero.powerstats.power}</p>
+            <p>🥊 Combate: ${hero.powerstats.combat}</p>
+
+     </div>
+      
     </div>
     `;
 
@@ -224,6 +251,20 @@ function closeModal(){
      console.log("cerrando modal");
     heroModal.classList.remove("active");
 }
+
+// ==== MODO OSCURO ==== //
+themeButton.addEventListener("click",()=>{
+
+    document.body.classList.toggle("dark-mode");
+
+
+    if(document.body.classList.contains("dark-mode")){
+        themeButton.textContent="☀️";
+    }else{
+        themeButton.textContent="🌙";
+    }
+
+});
 
 // ==== INICIAL APP ==== //
 loadHeroes();
